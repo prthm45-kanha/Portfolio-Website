@@ -1,25 +1,17 @@
-// var t1=gsap.timeline();
+function valueSetters(){
+    gsap.set("#nav a", { y:"-100%", opacity: 0});
+    gsap.set("#home .parent .child", { y:"100%"})
+    gsap.set("#home .row img", { opacity: 0})
 
-// t1
-//   .to("#fs",{
-//     height:0,
-//     duration:1,
-//     ease:Expo.easeInOut
-//   })  
-//   .to("#elem",{
-//    height: "100%",
-//     duration:2,
-//     delay:-2,
-//     ease:Expo.easeInOut
-//   }) 
-//    .to("#white",{
-//    height: "100%",
-//     duration:2,
-//     delay:-1.8,
-//     ease:Expo.easeInOut
-//   }) 
+    document.querySelectorAll("#Software>g>g>path").forEach(function(character){
+        var length = character.getTotalLength();
 
-
+        gsap.set(character, {
+            strokeDasharray: length,
+            strokeDashoffset: length
+        });
+    });
+}
 function revealToSpan(){
 
 document.querySelectorAll(".reveal")
@@ -40,17 +32,17 @@ document.querySelectorAll(".reveal")
 
 });
 }
-revealToSpan();
 
+function loaderAnimation(){
 var tl=gsap.timeline();
 tl
-    .from(".child span",{
+    .from("#loader .child span",{
         x:100,
         stagger:.2,
         duration:1.4,
         ease:Power3.easeInOut
     })
-    .to(".parent .child",{
+    .to("#loader .parent .child",{
         y:"-100%",
         duration:1,
         ease:Circ.easeInOut
@@ -71,7 +63,52 @@ tl
         height:0,
         duration:1,
         delay:-.5,
-        ease:Circ.easeInOut
+        ease:Circ.easeInOut,
+        onComplete:function(){
+            animateHomePage(); 
+        }
     })
 
     
+}
+function animateSvg(){
+    
+
+    gsap.to("#Software>g>g>path, #Software>g>g>polyline", {
+        strokeDashoffset: 0,
+        duration: 2,
+        ease: Expo.easeInOut,
+    
+       
+    });
+}
+
+function animateHomePage(){
+   
+
+    var t1=gsap.timeline();
+    t1
+    .to("#nav a",{
+        y:0,
+        opacity:1,
+        stagger:.05,
+        ease:Expo.easeInOut
+    })
+     .to("#home .parent .child",{
+        y:0,
+        stagger:.1,
+        duration:2, 
+        ease:Expo.easeInOut
+    })
+    .to("#home .row img",{
+        opacity:1, 
+        ease:Expo.easeInOut,
+        onComplete:function(){
+            animateSvg();
+        }
+    })
+}
+
+revealToSpan();
+valueSetters();
+loaderAnimation();
